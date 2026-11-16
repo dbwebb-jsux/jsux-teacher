@@ -97,6 +97,13 @@ Videos read via Swedish auto-captions (3 videos).
 - **What I did about it:** Branch `kmom03` is pushed; PR could not be created (same as kmom02 Q17). Blocked, needs the teacher to authorize the token for the `dbwebb-jsux` org or create the PRs in the web UI.
 - **Suggested fix:** None for students.
 
+### Q14. Product listing snippets do not match the kmom01 `renderProducts` (added retroactively)
+- **Where:** `kunskap/en_varukorg_med_css_och_javascript.mdx`, "Knappar för att lägga till i varukorgen", vs `kunskap/forstasidan_for_en_webbshop.mdx`
+- **Type:** contradiction
+- **What I wondered / got stuck on:** Not caught in the run (see Q3, which only noted that the markup differs from the student's own). Found by the teacher afterwards: the kmom03 snippets were loose `products.map(...)` fragments, with no `async function renderProducts()`, no `result.data` and an undefined `products`. They used `image_url` (large, multi-MB) where kmom01 uses `thumbnail_url`, and a `.bottom` wrapper with `<p>` where kmom01 uses `<h3>`. The kmom01 page was updated after the Lager API thumbnail deploy (2026-10-29), kmom03 was not.
+- **What I did about it:** Fixed in the course text: kmom03 now shows the full kmom01 `renderProducts` with only the button, the import and the `instantiateCartButtons()` call marked as new. `en_webbkomponent.mdx` (kmom05) still uses the old `.bottom` markup.
+- **Suggested fix:** Done for kmom03. The student-run skill now has a cross-check step for code reused from earlier kmom.
+
 ## Time spent vs. stated
 | Section | Stated | Actual (rough) |
 | --- | --- | --- |
