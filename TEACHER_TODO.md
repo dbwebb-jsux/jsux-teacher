@@ -50,7 +50,7 @@ Give me a one-line answer per item and I will make the edits.
 - [ ] **[decide] Should `models/products.js` and `models/orders.js` be given** in the articles (kmom03 Q1, kmom04 Q1/Q11)
       or kept as "write it yourself"? Recommended: show them (10–20 lines each).
 - [ ] **[decide] `models/auth.js` with a key committed on purpose** (T19, kmom06 Q2): accept as classroom compromise and explain,
-      or offer an alternative (proxy, `auth.local.js`)? The Azure OpenAI key is *personal* and could be revoked by secret scanning.
+      or offer an alternative (proxy, `auth.local.js`)? (The chat no longer uses a personal Azure key, the Azure key stays on the server.)
 
 ### Spec / grading
 - [ ] **[decide] Theme selector on every page, or only the category page?** (kmom02 Q14)
@@ -82,14 +82,15 @@ Give me a one-line answer per item and I will make the edits.
   - **[decide]** `price`: seed stores 100 (öre), API returns `price / 100` = 1. Stripe exercise uses 10000 öre. Default: keep and explain in the article; or seed real prices (e.g. 10000 → API returns 100) so the exercise can use `price * 100`.
   - Note: images are served from jsDelivr (`cdn.jsdelivr.net/gh/emilfolino/order_api@master/public/img/...`), so new thumbnails only go live after they are pushed to `master` on GitHub (jsDelivr caches; purge if needed).
   - Not planned: duplicate-order protection (kmom10 Q13), accept as a documented limitation.
-- [ ] **[do] Azure OpenAI key flow** (kmom06 Q1, Q10): the key arrives hours after ordering in TopDesk. Confirm the process still works in
-      Nov 2026, and say whether you can/will remind students in kmom05. Check quotas ("kalibrera quotas") and tell me the official contact route (Discord?).
-      Decide whether to provide a proxy endpoint like the Stripe one.
-- [ ] **[do] Verify the Azure OpenAI chat/completions URL is still current** — it may have changed. Used in
-      `kunskap/azure_openai_api.mdx:36` (`https://bth-ai.azure-api.net/student/openai/deployments/gpt-4o-mini/chat/completions?api-version=2025-01-01-preview`).
-      Check deployment name (`gpt-4o-mini`), path and `api-version` against what BTH currently issues with the key. Link check 2026-10-23: unauthenticated
-      GET → 404, POST → 401, so the host answers but the path can't be confirmed without a key. Also grep the `webshop` starter for the same URL.
-- [ ] **[do] Give the agent a real key for a live test** of `azure_openai_api` (kmom06 Q1) — the answer so far is from a stub.
+- [x] **Azure OpenAI key flow / URL / live test** (kmom06 Q1, Q10): BTH IT shut down their Azure proxy. Replaced by
+      `POST /v2/chat/completions` in `order_api` (branch `chat-completions-endpoint`, see `PLAN_chat_api.md`) using the student's Lager key.
+      Course material updated: `kunskap/azure_openai_api.mdx` (kept slug, new title), kmom06, del 6, kmom10, `lager_apit.mdx`, starter reflection template.
+  - [ ] **[do]** Merge and deploy the `order_api` branch: update `.env` on the server (`AZURE_*`), run
+        `cat v2/db/add_chat_usage.sql | sqlite3 v2/db/orders.sqlite`, `npm ci`. Test with a real key, then run `/student-run kmom06` again.
+  - [ ] **[do]** Slides: `slides/kmom06*` (not on this machine) still mention Azure OpenAI and ordering a key. Update when the repo is available.
+  - [ ] **[do]** The kmom06 genomgång video (`1eHu5FMf1io`) and the "Emil visar hur du får en API-nyckel" video (`suOB5SxGn7A`, removed from the article) are out of date.
+  - [ ] **[do]** Watch usage in `chat_usage` the first week of kmom06; limits are env vars (`CHAT_PER_MINUTE`, `CHAT_PER_DAY`, `CHAT_TOKENS_PER_DAY`, `CHAT_GLOBAL_TOKENS_PER_DAY`).
+  - [ ] **[decide]** Anyone can mint API keys with any email, which sidesteps the per-key chat limits (the global cap bounds the cost). Pre-seed keys or verify emails?
 - [ ] **[do] SAML for the test fork** (kmom02 Q17, kmom04 Q18): authorize the `gh` token for the `dbwebb-jsux` org
       (`gh auth refresh -h github.com -s repo` + SSO authorize). Otherwise student-run PRs need the REST workaround.
       Students are not affected.

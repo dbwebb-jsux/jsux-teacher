@@ -45,3 +45,11 @@ Single component, `src/HiddenPrompt.astro`: renders a visually hidden `<span>` (
 ## Working across the repos
 
 Course content in `dbwebb-jsux.github.io` (kmom pages, `uppgifter/webbshoppen_del_*`) describes a project that students build inside `webshop`. When editing an assignment spec or kmom moment, check whether it references files, structure, or behavior that should stay consistent with the `webshop` starter (e.g. `index.html`, `style.css`, the anti-agent notice, CI workflow names).
+
+## Scripts and setup
+
+Helper scripts live in `scripts/`; they are read-only against Canvas, GitHub and the servers.
+
+- Tokens: `cp .env.example .env` and fill in `CANVAS_TOKEN` and `GITHUB_TOKEN` (`.env` is gitignored, never commit it). Scripts fall back to `../canvas-gateway/.env` if a variable is missing, and shell variables win over both. If a script fails with a credentials error, ask the teacher for a new token instead of searching for one.
+- `scripts/oral.mjs <acronym> [kmom]` (default `kmom10`, needs Node 21+): for the oral presentation. Maps a BTH acronym (`abcd21`, or `<initials>stud` for test accounts) to the student's name and personnummer (Canvas), GitHub login (SAML identity), PR, reflections folder, deployed page and Canvas SpeedGrader page, and opens them. `--no-open` only prints. The personnummer is personal data: never write it to files, logs or commits, and avoid printing it when testing against real students.
+- `scripts/chat-usage.sh [days]`: read-only chat usage report from the Lager API server over ssh.
