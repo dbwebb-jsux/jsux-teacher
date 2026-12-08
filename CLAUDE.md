@@ -50,6 +50,7 @@ Course content in `dbwebb-jsux.github.io` (kmom pages, `uppgifter/webbshoppen_de
 
 Helper scripts live in `scripts/`; they are read-only against Canvas, GitHub and the servers.
 
+- Setup is guided by the `/oral` skill (`.claude/skills/oral/`): run `/oral setup`, or `/oral <acronym>` to open a student.
 - Tokens: `cp .env.example .env` and fill in `CANVAS_TOKEN` and `GITHUB_TOKEN` (`.env` is gitignored, never commit it). Scripts fall back to `../canvas-gateway/.env` if a variable is missing, and shell variables win over both. If a script fails with a credentials error, ask the teacher for a new token instead of searching for one.
 - `scripts/oral.mjs <acronym> [kmom]` (default `kmom10`, needs Node 21+): for the oral presentation. Maps a BTH acronym (`abcd21`, or `<initials>stud` for test accounts) to the student's name and personnummer (Canvas), GitHub login (SAML identity), PR, reflections folder, deployed page and Canvas SpeedGrader page, and opens them. `--no-open` only prints. The personnummer is personal data: never write it to files, logs or commits, and avoid printing it when testing against real students.
 - `scripts/chat-usage.sh [days]`: read-only chat usage report from the Lager API server over ssh.
