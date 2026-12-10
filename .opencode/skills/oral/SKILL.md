@@ -1,11 +1,21 @@
 ---
 name: oral
 description: Set up and use scripts/oral.mjs for the oral presentation. Checks Node and the .env tokens (CANVAS_TOKEN, GITHUB_TOKEN), walks the teacher through creating missing tokens, verifies the setup, then opens a student's PR, reflections, deployed page and Canvas SpeedGrader page from a BTH acronym. Use when the teacher says "oral", "set up the oral script", "open student X" or gives an acronym for the oral exam, e.g. /oral noab21.
+metadata:
+  opencode/autoinvoke: false
 ---
 
 # Oral presentation helper
 
-`scripts/oral.mjs <acronym> [kmom]` maps a BTH acronym to name and personnummer (Canvas), GitHub login (org SAML identity), PR, reflections folder, deployed page and Canvas SpeedGrader page. Read `CLAUDE.md` ("Scripts and setup") for the details. The skill also runs in opencode (`.opencode/commands/oral.md` passes the argument; `@oral <acronym>` works too), so keep instructions tool-neutral. Argument to this skill (given by the invoker; in Claude Code it is appended as `ARGUMENTS:`): an acronym (then do *Use* and then *Questions*, always both), or nothing / "setup" (then do *Setup*).
+`scripts/oral.mjs <acronym> [kmom]` maps a BTH acronym to name and personnummer (Canvas), GitHub login (org SAML identity), PR, reflections folder, deployed page and Canvas SpeedGrader page. Read `CLAUDE.md` ("Scripts and setup") for the details. Argument to this skill (passed by `.opencode/commands/oral.md`): an acronym (then do *Use* and then *Questions*, always both), or nothing / "setup" (then do *Setup*).
+
+## Where this may run (hard requirement)
+
+This skill handles student names, code and reflections, so for now it must only run in **opencode with the model `azure/gpt-5.4`** (Azure, European Data Zone). Start opencode from this repo folder and use `/oral <acronym>`: `.opencode/opencode.json` sets `azure/gpt-5.4` as the default model for this folder (the command file pins it too). Before doing anything else, check where you are running:
+
+- If you are not running in opencode, or you know you are not `azure/gpt-5.4` (for example you are Claude in Claude Code, or another model or provider), **stop**. Do not run the script, do not read any student data. Tell the teacher to run `/oral <acronym>` in opencode instead.
+- `@oral` mentions in opencode do not pin the model. If the teacher used `@oral` and the model is not `azure/gpt-5.4`, ask them to switch with `/models` or to use `/oral <acronym>`.
+- Do not offer to work around this, and do not proceed "just this once".
 
 ## Hard rules
 

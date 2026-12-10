@@ -1,4 +1,5 @@
 ---
+model: azure/gpt-5.4
 description: Oral exam helper - student lookup (masked) and questions in Swedish, e.g. /oral abcd21
 ---
 
